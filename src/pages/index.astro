@@ -1,6 +1,4 @@
 ---
-import { Image } from "astro:assets";
-import recapPhoto from "../assets/images/hikes/2026-07-19-monte-spedone/gallery-04.jpg";
 import Layout from "../layouts/Layout.astro";
 import AboutUs from "../components/AboutUs.astro";
 import HomeAdventureCard from "../components/HomeAdventureCard.astro";
@@ -30,13 +28,28 @@ const geaArchiveHref = `${withBase("/escursioni")}?soloGea=1`;
 >
   <div class="home-journal">
     <a class="year-link" href={withBase("/recap/2026")}>
-      <Image src={recapPhoto} alt="" width={300} height={260} format="webp" />
-      <span>
-        <strong>Il nostro 2026</strong>
-        <span>Rivivi le 19 gite con foto, quiz e musica</span>
+      <span class="year-copy">
+        <strong>Il 2026 <i>a piedi</i></strong>
+        <span class="year-action">
+          Rivivi le 19 gite
+          <svg width="32" height="20" viewBox="0 0 32 20" aria-hidden="true">
+            <path d="M2 12Q14 8 29 9M21 2l9 7-8 9" />
+          </svg>
+        </span>
       </span>
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M4 12h16m-7-7 7 7-7 7" />
+      <svg class="year-sketch" viewBox="0 0 300 145" aria-hidden="true">
+        <!-- Sole e profilo delle cime -->
+        <g transform="translate(11 0)" stroke="var(--journal-sunshine)">
+          <path fill="currentColor" stroke="none" d="M193 51c-12-1-18-9-16-19s11-15 20-13c11 2 15 11 12 20-2 7-8 12-16 12Z" />
+          <path d="m177 17-5-6m20 1-1-8m18 13 5-7m1 19 9-2m-5 17 7 3m-57-14-8-1" />
+        </g>
+        <path d="M72 105q15-9 29-24l26-29 17 14q8-11 17-18l22 24q12-9 22-20 9 10 18 18l12-12q14 19 30 33l27 16" />
+        <path d="m114 67 11-2 4 6 8-10m8 6 12 11 8 6m5 1 13-13m9-7 11 4 3-7 11 3m-85 20 7-8m-3 13 9-9" />
+        <path d="M112 92q46-14 102 2 23 6 47 5M194 115q46-13 91 0" />
+        <!-- Le anse del sentiero portano alla cima -->
+        <path class="year-trail" pathLength="1" stroke="currentColor" d="M-30 121C-9 155 79 120 59 100S26 130 101 131C176 132 202 108 157 105S112 89 167 91" />
+        <path d="M127 53q-2-14 0-30l22 7-22 6" />
+        <path d="m238 119 2-36m-12 14 12-17 10 17-9-2m-8-2-10 14 16-3 16 4-10-14m18 24 1-20m-9 10 9-13 9 14-9-2-9 2" />
       </svg>
     </a>
 
@@ -110,35 +123,74 @@ const geaArchiveHref = `${withBase("/escursioni")}?soloGea=1`;
 
 <style>
   .year-link {
-    display: grid;
-    grid-template-columns: clamp(72px, 16vw, 144px) 1fr auto;
+    display: flex;
     align-items: center;
-    gap: clamp(12px, 3vw, 32px);
+    justify-content: space-between;
+    position: relative;
+    min-height: 106px;
+    isolation: isolate;
+    overflow: hidden;
     margin-top: 20px;
-    padding: 8px clamp(12px, 3vw, 32px) 8px 8px;
-    color: var(--journal-paper);
-    background: var(--journal-leaf);
-    text-decoration: none;
+    padding: clamp(20px, 3vw, 32px) clamp(16px, 4vw, 44px);
     border-radius: 20px;
-    font: 500 clamp(1rem, 2vw, 1.25rem)/1.16 var(--font-body);
+    background: var(--journal-leaf);
+    color: var(--journal-paper);
+    text-decoration: none;
   }
-  .year-link img {
-    width: 100%;
-    height: clamp(88px, 14vw, 118px);
-    object-fit: cover;
-    object-position: center 32%;
-    border-radius: 14px;
-  }
-  .year-link strong {
+
+  .year-copy strong {
     display: block;
-    font: 700 clamp(1.45rem, 4vw, 2.4rem)/1.08 var(--font-display);
-    margin-bottom: 4px;
+    font: 700 clamp(1.5rem, 6.4vw, 2.85rem)/1.1 var(--font-display);
+    letter-spacing: var(--type-tracking-display);
   }
-  .year-link svg { color: var(--journal-sunshine); }
+
+  .year-copy { max-width: 56%; }
+  .year-copy i { font-weight: 600; }
+
+  .year-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    font: 700 clamp(1rem, 2.6vw, 1.3rem)/1.2 var(--font-body);
+  }
+
+  .year-link svg {
+    fill: none;
+    color: var(--journal-sunshine);
+    stroke: currentColor;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    stroke-width: 2.4;
+    overflow: visible;
+  }
+
+  .year-link .year-sketch {
+    position: absolute;
+    z-index: -1;
+    right: 3%;
+    bottom: 4%;
+    width: clamp(182px, 33vw, 274px);
+    stroke: var(--journal-paper);
+    stroke-width: 3;
+  }
+
+  .year-action svg { width: clamp(22px, 6vw, 32px); }
+  .year-trail { stroke-width: 4; }
   .year-link:focus-visible { outline: 3px solid var(--journal-ink); outline-offset: 4px; }
+
+  @media (max-width: 520px) {
+    .year-link .year-sketch { right: 0; bottom: 6%; width: min(45%, 182px); stroke-width: 3.8; }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
-    .year-link svg { transition: transform 180ms ease-out; }
-    .year-link:hover svg { transform: translateX(4px); }
+    .year-action svg { transition: transform 180ms ease-out; }
+    .year-link:is(:hover, :focus-visible) .year-action svg { transform: translateX(4px); }
+    .year-link:is(:hover, :focus-visible) .year-trail {
+      stroke-dasharray: 1;
+      animation: trace-year 650ms ease-out;
+    }
+    @keyframes trace-year { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   }
 
   .home-journal {
