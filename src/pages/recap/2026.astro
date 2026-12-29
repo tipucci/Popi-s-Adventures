@@ -402,81 +402,105 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
       .friends h1 {
         font-size: calc(11 * var(--unit));
       }
-      .map figure {
-        margin: 2cqh auto;
-        position: relative;
-        width: min(calc(88 * var(--unit)), 39cqh);
+      .map article { width: min(94vw, 45dvh); touch-action: manipulation; }
+      .map .caption { margin-bottom: 0.6cqh; }
+      .map-heading {
+        width: 100%;
+        height: auto;
+        margin: 0 auto 1cqh;
+        justify-content: space-between;
       }
+      .map h1 { font-size: calc(8.7 * var(--unit)); }
+      .map path, .map.on path {
+        stroke-dasharray: none;
+        stroke-dashoffset: 0;
+        animation: none;
+      }
+      .map button, .map select, #geo { touch-action: manipulation; }
+      #zoom {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        min-height: 44px;
+        padding: 0 4px;
+        background: transparent;
+        color: #315334;
+        font-size: clamp(14px, calc(4.4 * var(--unit)), 20px);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      #zoom svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; }
+      #zoom[aria-pressed="true"] .vertical { display: none; }
+      .map figure { margin: 0 auto 1.5cqh; }
       #geo {
         display: block;
-        background: #b9dbe0;
-        border-radius: calc(4 * var(--unit));
         height: auto;
-        fill: #3f6b4f;
+        background: #badce0;
+        border-radius: 6% 4% 7% 4% / 5% 7% 4% 6%;
+        fill: #315334;
         stroke: none;
-        font: 700 14px B;
-        cursor: crosshair;
+        font: 700 15px B;
+        cursor: pointer;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
       }
-      #geo polygon {
-        stroke: #99b190;
-        stroke-width: 1;
-      }
+      #geo.enlarged :is(text, rect, #map-sketch) { display: none; }
+      #geo polygon { vector-effect: non-scaling-stroke; stroke: #99b190; stroke-width: 1; }
       #geo circle {
         vector-effect: non-scaling-stroke;
         stroke: #fffdf7;
-        stroke-width: 1.3;
+        stroke-width: 1.4;
         fill: #a74b28;
       }
-      #geo #selected {
+      #selected {
+        pointer-events: none;
         stroke: #243c26;
-        stroke-width: 2.5;
-        fill: #f2bfa060;
+        stroke-width: 3;
+        stroke-linejoin: round;
       }
-      #zoom {
-        position: absolute;
-        right: calc(2 * var(--unit));
-        bottom: calc(2 * var(--unit));
-        padding: 0;
-        width: calc(11 * var(--unit));
-        font-size: calc(7 * var(--unit));
-      }
+      #geo #selected circle { fill: #f2c94c; stroke: #243c26; stroke-width: 2; }
       .map nav {
-        display: flex;
-        justify-content: center;
-        gap: calc(1 * var(--unit));
-      }
-      .map button,
-      .map select {
-        background: #3f6b4f;
-        color: white;
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr) 44px;
+        gap: 6px;
       }
       .map nav button {
-        font-size: calc(7 * var(--unit));
-        width: calc(11 * var(--unit));
+        min-height: 44px;
         padding: 0;
+        font-size: 30px;
+        line-height: 1;
+        background: #3f6b4f;
+        color: #fffdf7;
       }
       .map select {
-        width: calc(61 * var(--unit));
-        border: 0;
-        border-radius: calc(10 * var(--unit));
-        padding: 0 calc(3 * var(--unit));
-        font: 700 calc(4.7 * var(--unit)) B;
+        width: 100%;
+        min-width: 0;
+        border: 1px solid #91a66d;
+        border-radius: 12px;
+        padding: 0 5px;
+        color: #243c26;
+        background: #fffdf7;
+        font: 700 clamp(16px, calc(4.6 * var(--unit)), 21px) B;
         text-align: center;
       }
       .map output {
         margin-top: 1cqh;
-        font-size: calc(4.25 * var(--unit));
-        height: 5.2cqh;
+        width: 100%;
+        font-size: clamp(14px, calc(4.3 * var(--unit)), 20px);
+        height: 2.4em;
       }
       .map small {
-        font-size: calc(3 * var(--unit));
-        letter-spacing: 0;
+        font-size: clamp(11px, calc(3 * var(--unit)), 14px);
         margin: 0;
+        letter-spacing: 0;
         text-transform: none;
         color: #3f6b4f;
       }
-      .map .caption {
-        margin-bottom: 1cqh;
+      .map figure { width: min(100%, 41dvh); }
+      @media (max-height: 650px) {
+        .map figure { width: 37dvh; }
+        .map article { width: min(94vw, 52dvh); }
+        .map-heading { margin-bottom: 0.5cqh; }
       }
       @media (max-aspect-ratio: 1/2) {
         .fav div img {
@@ -689,10 +713,19 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
         <section class="paper map">
           <article>
             <span class="caption">19 uscite — 8 province</span>
-            <h1>Dove siamo<br /><i>stati?</i></h1>
+            <div class="map-heading">
+              <h1>Le nostre <i>gite</i></h1>
+              <button id="zoom" aria-controls="geo" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6M7 10h6" />
+                  <path class="vertical" d="M10 7v6" />
+                </svg>
+                <span>Ingrandisci</span>
+              </button>
+            </div>
             <figure>
               <svg
-                id="geo"
+                id="geo" preserveAspectRatio="xMidYMid slice"
                 viewBox="0 0 360 400"
                 aria-label="Mappa delle gite tra Lombardia, Emilia-Romagna, Liguria e Toscana"
               >
@@ -736,8 +769,15 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
                 <circle id="pin16" cx="139.29" cy="85.42" r="5"><title>Braga di Cavallo</title></circle>
                 <circle id="pin17" cx="127.92" cy="83.08" r="5"><title>Monte Colmegnone</title></circle>
                 <circle id="pin18" cx="160.57" cy="92.76" r="5"><title>Camposecco</title></circle>
-                <circle id="selected" r="10" /></svg
-              ><button id="zoom" aria-label="Ingrandisci la mappa">+</button>
+                <g id="selected" aria-hidden="true">
+                  <path fill="none" d="M12 -12C1 -22-19 -12-16 3S7 22 15 7C22-6 10-19-4-15" />
+                  <circle r="7" />
+                </g>
+                <g id="map-sketch" aria-hidden="true" fill="none" stroke="#3f6b4f" stroke-width="2.5" stroke-linejoin="round">
+                  <path d="M16 242C39 235 85 239 70 251S65 238 95 241Q130 248 145 222M133 225l13-5-1 12" />
+                  <path d="m25 229 22-27 12 16 15-23 27 33M39 212l8 3 6-4m13-3 8 3 6-7M21 231q42-5 80 0" />
+                </g>
+              </svg>
             </figure>
             <nav>
               <button id="prev" aria-label="Gita precedente">‹</button
@@ -945,54 +985,56 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
         trip = document.querySelector("#trip"),
         zoom = document.querySelector("#zoom"),
         place = document.querySelector("#place");
-      let z = 1,
-        cur = 0;
-      function locate(j) {
-        cur = (j + 19) % 19;
-        trip.value = cur;
-        const [name, date, lat, lon, prov] = trips[cur],
-          x = (lon - 7.9) * 105,
-          y = (46.45 - lat) * 149,
-          w = 360 / z,
-          h = 400 / z;
-        geo.setAttribute(
-          "viewBox",
-          [Math.max(0, Math.min(360 - w, x - w / 2)), Math.max(0, Math.min(400 - h, y - h / 2)), w, h].join(
-            " ",
-          ),
-        );
-        pin.setAttribute("cx", x);
-        pin.setAttribute("cy", y);
-        pin.setAttribute("r", 11 / z);
-        geo.querySelectorAll("circle:not(#selected)").forEach((c) => c.setAttribute("r", 5 / z));
-        place.innerHTML =
-          date +
-          " — " +
-          prov +
-          " — " +
-          (cur + 1) +
-          "/19<br>" +
-          (cur === 17
-            ? "Posizione indicativa della vetta"
-            : cur === 6 || cur === 16
-              ? "Punto condiviso da due gite"
-              : "Tocca un punto o scegli una gita");
-        zoom.textContent = z === 1 ? "+" : "−";
-        zoom.setAttribute("aria-label", z === 1 ? "Ingrandisci la mappa" : "Mostra tutta la mappa");
+      const points = trips.map((_, i) => {
+        const node = document.getElementById("pin" + i);
+        return { node, x: node.cx.baseVal.value, y: node.cy.baseVal.value };
+      });
+      const zoomText = zoom.querySelector("span");
+      let z = 1, cur = 0;
+      function locate(j, center = false) {
+        cur = (j + trips.length) % trips.length;
+        trip.value = String(cur);
+        const [name, date, , , province] = trips[cur];
+        const { x, y } = points[cur];
+        const width = 360 / z, height = 400 / z;
+        const view = geo.viewBox.baseVal;
+        const margin = 24 / z;
+        // Keep the map still when switching between visible pins.
+        if (center || view.width !== width || x < view.x + margin || x > view.x + width - margin ||
+            y < view.y + margin || y > view.y + height - margin) {
+          const left = Math.max(0, Math.min(360 - width, x - width / 2));
+          const top = Math.max(0, Math.min(400 - height, y - height / 2));
+          geo.setAttribute("viewBox", [left, top, width, height].join(" "));
+        }
+        pin.setAttribute("transform", `translate(${x} ${y}) scale(${1 / z})`);
+        for (const point of points) point.node.setAttribute("r", 5 / z);
+        const shared = points.some((p, i) => i !== cur && p.x === x && p.y === y);
+        const hint = name === "Monte Colmegnone" ? "Posizione indicativa della vetta" :
+          shared ? "Due gite qui. Ritocca il punto." : "Tocca un punto o scegli una gita.";
+        place.replaceChildren(date + " — " + province, document.createElement("br"), hint);
+        geo.classList.toggle("enlarged", z !== 1);
+        zoomText.textContent = z === 1 ? "Ingrandisci" : "Riduci";
+        zoom.setAttribute("aria-pressed", String(z !== 1));
       }
-      geo.onclick = (e) => {
-        let pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(geo.getScreenCTM().inverse()),
-          dist = trips.map((r) => Math.hypot((r[3] - 7.9) * 105 - pt.x, (46.45 - r[2]) * 149 - pt.y)),
-          d = Math.min(...dist);
-        if (d > 30 / z) return;
-        let list = dist.flatMap((v, i) => (v <= d + 0.01 ? [i] : []));
-        locate(list[(list.indexOf(cur) + 1) % list.length]);
+      geo.onclick = (event) => {
+        const matrix = geo.getScreenCTM();
+        if (!matrix) return;
+        // Use screen pixels to keep the hit area independent of zoom.
+        const hits = points.map(({ x, y }, i) => {
+          const screen = new DOMPoint(x, y).matrixTransform(matrix);
+          return { i, distance: Math.hypot(screen.x - event.clientX, screen.y - event.clientY) };
+        }).filter(hit => hit.distance <= 22).sort((a, b) => a.distance - b.distance);
+        if (!hits.length) return;
+        const nearest = points[hits[0].i];
+        const same = hits.filter(({i}) => points[i].x === nearest.x && points[i].y === nearest.y);
+        const current = same.findIndex(hit => hit.i === cur);
+        locate(same[(current + 1) % same.length].i);
       };
       zoom.onclick = () => {
-        z = z === 1 ? 4 : 1;
-        locate(cur);
+        z = z === 1 ? 6 : 1;
+        locate(cur, true);
       };
-      trip.onchange = () => locate(+trip.value);
+      trip.onchange = () => locate(Number(trip.value));
       document.querySelector("#prev").onclick = () => locate(cur - 1);
       document.querySelector("#succ").onclick = () => locate(cur + 1);
       locate(0);
