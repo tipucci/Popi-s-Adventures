@@ -37,12 +37,13 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
         height: 100dvh;
       }
       main {
-        width: min(100vw, 65dvh);
+        width: 100%;
+        --unit: min(1vw, 0.57dvh);
         height: 100%;
         position: relative;
         container-type: size;
         font:
-          400 5.2cqw B,
+          400 calc(5.2 * var(--unit)) B,
           sans-serif;
       }
       aside {
@@ -66,13 +67,13 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
         --accent: #a74b28;
       }
       article {
-        width: 100%;
-        font: 400 5.2cqw/1.14 B;
+        width: calc(100 * var(--unit));
+        font: 400 calc(5.2 * var(--unit))/1.14 B;
       }
       .caption,
       small {
         display: block;
-        font: 700 3.65cqw B;
+        font: 700 calc(3.65 * var(--unit)) B;
         letter-spacing: 0.1em;
         text-transform: uppercase;
         color: var(--accent);
@@ -82,7 +83,7 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
       h2,
       strong,
       em {
-        font: 700 12.6cqw/0.96 A;
+        font: 700 calc(12.6 * var(--unit))/0.96 A;
         letter-spacing: -0.025em;
       }
       i,
@@ -90,11 +91,11 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
         color: var(--accent);
       }
       h2 {
-        font-size: 8cqw;
+        font-size: calc(8 * var(--unit));
       }
       strong {
         display: block;
-        font-size: 38cqw;
+        font-size: calc(38 * var(--unit));
         line-height: 1;
       }
       p {
@@ -106,11 +107,11 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
       }
       article > img:not(.hero img),
       div img {
-        width: 74cqw;
+        width: calc(74 * var(--unit));
         height: 36cqh;
         border: 0;
-        border-radius: 4cqw;
-        box-shadow: 0 2cqw 6cqw #41241025;
+        border-radius: calc(4 * var(--unit));
+        box-shadow: 0 calc(2 * var(--unit)) calc(6 * var(--unit)) #41241025;
         display: block;
         margin: 3.5cqh auto;
         rotate: 0deg;
@@ -128,14 +129,14 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
         object-position: 50% 34%;
       }
       .end article > img {
-        width: 88cqw !important;
+        width: calc(88 * var(--unit)) !important;
         height: auto !important;
       }
       .end h2 {
         margin-top: 3cqh;
         font-style: italic;
         color: var(--accent);
-        font-size: 6.5cqw;
+        font-size: calc(6.5 * var(--unit));
       }
       .hero img,
       .hero:after {
@@ -158,24 +159,24 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
         margin-top: 15cqh;
       }
       .hero h1 {
-        font-size: 15cqw;
+        font-size: calc(15 * var(--unit));
       }
       .hero .caption {
         color: #fffdf7;
       }
       .hero em {
         display: block;
-        font: italic 700 14cqw A;
+        font: italic 700 calc(14 * var(--unit)) A;
         color: #f7f1e3;
       }
       .low article {
         align-self: end;
         margin: 0 0 13cqh;
         text-align: left;
-        padding: 0 7cqw;
+        padding: 0 calc(7 * var(--unit));
       }
       .low h1 {
-        font-size: 12cqw;
+        font-size: calc(12 * var(--unit));
       }
       .low p {
         margin-left: 0;
@@ -199,7 +200,7 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
       }
       div img + img {
         rotate: 3deg;
-        transform: translate(-3cqw, 2cqh);
+        transform: translate(-calc(3 * var(--unit)), 2cqh);
       }
       svg {
         width: 100%;
@@ -217,7 +218,7 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
         fill: var(--accent);
       }
       .stats h2 {
-        font-size: 15cqw;
+        font-size: calc(15 * var(--unit));
       }
       .stats p {
         margin: 1cqh auto 4cqh;
@@ -225,7 +226,7 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
       .stats small {
         font-weight: 400;
         text-transform: none;
-        font-size: 4.2cqw;
+        font-size: calc(4.2 * var(--unit));
         letter-spacing: 0;
         margin: 0;
         color: #d8e8d7;
@@ -240,28 +241,28 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
         pointer-events: none;
       }
       header img {
-        width: 11cqw;
+        width: calc(11 * var(--unit));
         border-radius: 50%;
       }
       button {
         pointer-events: auto;
-        font: 700 4.3cqw B;
+        font: 700 calc(4.3 * var(--unit)) B;
         border: 0;
         border-radius: 99px;
         background: #fffdf7;
         color: #243c26;
         cursor: pointer;
-        padding: 0 4cqw;
-        min-height: 11cqw;
+        padding: 0 calc(4 * var(--unit));
+        min-height: calc(11 * var(--unit));
       }
       #start {
         position: absolute;
         bottom: 14cqh;
         left: 50%;
         translate: -50%;
-        width: 67%;
-        height: 14cqw;
-        font-size: 5cqw;
+        width: calc(67 * var(--unit));
+        height: calc(14 * var(--unit));
+        font-size: calc(5 * var(--unit));
         background: #f7f1e3;
       }
       footer {
@@ -285,7 +286,7 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
       @keyframes rise {
         from {
           opacity: 0;
-          transform: translateY(4cqw);
+          transform: translateY(calc(4 * var(--unit)));
         }
       }
       @keyframes reveal {
@@ -339,7 +340,7 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
       .quiz h1,
       .map h1,
       .fav h1 {
-        font-size: 10.4cqw;
+        font-size: calc(10.4 * var(--unit));
       }
       .quiz nav {
         display: grid;
@@ -349,7 +350,7 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
       }
       .quiz button {
         color: #243c26;
-        font-size: 5.5cqw;
+        font-size: calc(5.5 * var(--unit));
         min-height: 6.7cqh;
         transition:
           background 0.3s,
@@ -368,7 +369,7 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
       }
       output {
         display: block;
-        font: 400 4.6cqw/1.1 B;
+        font: 400 calc(4.6 * var(--unit))/1.1 B;
         width: 87%;
         margin: auto;
       }
@@ -382,34 +383,34 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
       }
       .fav h2,
       .friends h2 {
-        font-size: 6.8cqw;
+        font-size: calc(6.8 * var(--unit));
       }
       .friends h2 {
         margin-top: 2cqh;
-        font-size: 5.7cqw;
+        font-size: calc(5.7 * var(--unit));
         color: #843b22;
         font-style: italic;
       }
       .friends p {
         width: 84%;
-        font-size: 4.7cqw;
+        font-size: calc(4.7 * var(--unit));
       }
       .friends article > img {
         height: 27cqh !important;
         object-position: 50% 67%;
       }
       .friends h1 {
-        font-size: 11cqw;
+        font-size: calc(11 * var(--unit));
       }
       .map figure {
         margin: 2cqh auto;
         position: relative;
-        width: min(88cqw, 39cqh);
+        width: min(calc(88 * var(--unit)), 39cqh);
       }
       #geo {
         display: block;
         background: #b9dbe0;
-        border-radius: 4cqw;
+        border-radius: calc(4 * var(--unit));
         height: auto;
         fill: #3f6b4f;
         stroke: none;
@@ -433,16 +434,16 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
       }
       #zoom {
         position: absolute;
-        right: 2cqw;
-        bottom: 2cqw;
+        right: calc(2 * var(--unit));
+        bottom: calc(2 * var(--unit));
         padding: 0;
-        width: 11cqw;
-        font-size: 7cqw;
+        width: calc(11 * var(--unit));
+        font-size: calc(7 * var(--unit));
       }
       .map nav {
         display: flex;
         justify-content: center;
-        gap: 1cqw;
+        gap: calc(1 * var(--unit));
       }
       .map button,
       .map select {
@@ -450,25 +451,25 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
         color: white;
       }
       .map nav button {
-        font-size: 7cqw;
-        width: 11cqw;
+        font-size: calc(7 * var(--unit));
+        width: calc(11 * var(--unit));
         padding: 0;
       }
       .map select {
-        width: 61cqw;
+        width: calc(61 * var(--unit));
         border: 0;
-        border-radius: 10cqw;
-        padding: 0 3cqw;
-        font: 700 4.7cqw B;
+        border-radius: calc(10 * var(--unit));
+        padding: 0 calc(3 * var(--unit));
+        font: 700 calc(4.7 * var(--unit)) B;
         text-align: center;
       }
       .map output {
         margin-top: 1cqh;
-        font-size: 4.25cqw;
+        font-size: calc(4.25 * var(--unit));
         height: 5.2cqh;
       }
       .map small {
-        font-size: 3cqw;
+        font-size: calc(3 * var(--unit));
         letter-spacing: 0;
         margin: 0;
         text-transform: none;
@@ -476,13 +477,6 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
       }
       .map .caption {
         margin-bottom: 1cqh;
-      }
-      #result {
-        font-weight: 700;
-        margin-top: 1cqh;
-      }
-      #result:empty {
-        display: none;
       }
       @media (max-aspect-ratio: 1/2) {
         .fav div img {
@@ -494,8 +488,8 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
         display: flex;
       }
       #sound {
-        width: max(44px, 11cqw);
-        height: max(44px, 11cqw);
+        width: max(44px, calc(11 * var(--unit)));
+        height: max(44px, calc(11 * var(--unit)));
         display: grid;
         place-items: center;
         padding: 0;
@@ -524,7 +518,7 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
       }
       #start {
         bottom: 10cqh;
-        font-size: 5.7cqw;
+        font-size: calc(5.7 * var(--unit));
         min-height: 48px;
       }
       button:active {
@@ -546,13 +540,9 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
         margin-top: 1.6cqh;
       }
       .end article > img {
-        width: min(86cqw, 46cqh) !important;
+        width: min(calc(86 * var(--unit)), 46cqh) !important;
       }
-      @media (min-aspect-ratio: 3/5) {
-        main {
-          width: min(100vw, 57dvh);
-        }
-      }
+
     </style>
   </head>
   <body>
@@ -562,8 +552,8 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
           <article>
             <span class="caption">Popi’s Adventures</span
             ><img src={photos[2].src} fetchpriority="high" alt="In Val di Mello, davanti alle pareti di granito" />
-            <h1>Il nostro<br />anno <i>in giro</i></h1>
-            <em>2026</em><button id="start">Inizia il viaggio</button>
+            <h1>Il nostro<br /><i>anno a piedi</i></h1>
+            <em>2026</em><button id="start">Partiamo</button>
           </article>
         </section>
         <section class="paper">
@@ -576,13 +566,13 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
                 d="M-5 80 Q50 20 101 53 T206 55 C278 -6 157 6 205 47 Q250 90 325 23"
               /></svg
             ><strong><b data-n="19">19</b></strong>
-            <h2>avventure</h2>
-            <p>16 escursioni e 3 passeggiate.<br />Da Baita Patrizi a Camposecco.</p>
+            <h2>gite</h2>
+            <p>Da Baita Patrizi a Camposecco,<br />16 escursioni e 3 passeggiate.</p>
           </article>
         </section>
         <section class="mint quiz">
           <article>
-            <span class="caption">Quiz 1 di 3</span>
+            <span class="caption">Ti ricordi?</span>
             <h1>In quale stagione<br />abbiamo fatto più<br /><i>escursioni?</i></h1>
             <nav data-k="1">
               <button>Inverno</button><button>Primavera</button><button>Estate</button
@@ -590,47 +580,46 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
             </nav>
             <output
               aria-live="polite"
-              data-why="Tra marzo e maggio, 8 escursioni e una passeggiata. Quasi metà delle uscite dell’anno!"
+              data-why="Da marzo a maggio abbiamo fatto 8 escursioni e una passeggiata."
               >Scegli una risposta</output
             >
           </article>
         </section>
         <section class="green">
           <article>
-            <span class="caption">24 aprile — Punta Manara</span
+            <span class="caption">24 e 25 aprile — Liguria</span
             ><img src={photos[3].src} loading="lazy" alt="Il promontorio di Punta Manara sul mare" />
-            <h1>Ad aprile,<br />vista <i>mare.</i></h1>
+            <h1>Due giorni<br />sul <i>mare.</i></h1>
             <p>
-              Prima Punta Manara, poi il Semaforo<br />di Monterosso. Due giorni in Liguria,<br />sempre con
-              Gea.
+              Venerdì a Punta Manara, sabato al Semaforo di Monterosso. Sempre con Gea.
             </p>
           </article>
         </section>
         <section class="paper dog">
           <article>
             <span class="caption">La nostra capogita</span>
-            <h1>Gea con noi<br /><b data-n="15">15</b> volte su 19.</h1>
+            <h1>Gea c’era<br /><b data-n="15">15</b> volte su 19.</h1>
             <img src={photos[1].src} loading="lazy" alt="Gea con le orecchie dritte nel bosco" />
-            <p>Almeno 97 km insieme.<br />Senza contare le corse avanti e indietro.</p>
+            <p>Almeno 97 km insieme.<br />Senza contare le sue corse avanti e indietro.</p>
           </article>
         </section>
         <section class="mint quiz">
           <article>
-            <span class="caption">Quiz 2 di 3</span>
-            <h1>Quali gite hanno<br />preso <i>5 su 5</i><br />da Gea?</h1>
+            <span class="caption">Questione di fiuto</span>
+            <h1>A quali gite<br />Gea ha dato<br /><i>5 su 5?</i></h1>
             <nav data-k="2">
               <button>Terz’Alpe e Val di Mello</button><button>Piani di Nava e Camposecco</button
               ><button>Alpe Fraina e Preda Rossa</button>
             </nav>
-            <output aria-live="polite" data-why="Due preferite a pari merito, su 13 uscite con un voto."
+            <output aria-live="polite" data-why="Su 13 gite con un voto, solo queste due hanno preso il massimo."
               >Scegli una risposta</output
             >
           </article>
         </section>
         <section class="paper duo fav">
           <article>
-            <span class="caption">La scelta di Gea</span>
-            <h1>Due posti<br /><i>da cinque stelle.</i></h1>
+            <span class="caption">Cinque su cinque</span>
+            <h1>Le preferite<br /><i>di Gea.</i></h1>
             <div>
               <img src={photos[9].src} loading="lazy" alt="Selfie con Gea ad Alpe Fraina" /><img
                 src={photos[4].src} loading="lazy"
@@ -638,13 +627,13 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
               />
             </div>
             <h2>Alpe Fraina e Preda Rossa</h2>
-            <p>12 aprile e 31 maggio. Due sentieri con acqua lungo il percorso.</p>
+            <p>Cosa avevano in comune?<br />L’acqua lungo il sentiero.</p>
           </article>
         </section>
         <section class="mint duo">
           <article>
             <span class="caption">30 maggio — 1 giugno</span>
-            <h1>Tre giorni,<br /><i>tre sentieri.</i></h1>
+            <h1>Tre giorni<br /><i>di fila.</i></h1>
             <div>
               <img src={photos[8].src} loading="lazy" alt="Pausa sui prati ai Piani di Nava" /><img
                 src={photos[4].src} loading="lazy"
@@ -658,8 +647,8 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
           <article>
             <span class="caption">19 luglio — Monte Spedone</span
             ><img src={photos[6].src} loading="lazy" alt="Meg e Gea sedute sul prato" />
-            <h1>610 m di salita.<br /><i>Poi, l’ombra.</i></h1>
-            <p>Il dislivello più alto che abbiamo registrato quest’anno. E una pausa sul prato con Gea.</p>
+            <h1>610 m di salita.<br /><i>Ora si riposa.</i></h1>
+            <p>Il dislivello più alto dell’anno. Poi una pausa all’ombra, con Gea sul prato.</p>
           </article>
         </section>
         <section class="mint friends">
@@ -671,19 +660,19 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
               Con Debora e Simone sul San Primo e sullo Spedone, dove c’erano anche Alice e Niccolò. Con
               Francesca e Matteo a Campocatino e ai Piani di Artavaggio.
             </p>
-            <h2>E Luffy? Presente due volte!</h2>
+            <h2>E per due gite c’era anche Luffy!</h2>
           </article>
         </section>
         <section class="mint quiz">
           <article>
-            <span class="caption">Quiz 3 di 3</span>
-            <h1>Dove abbiamo<br />camminato <i>di più</i><br />in un giorno?</h1>
+            <span class="caption">Ti ricordi?</span>
+            <h1>Qual è stata<br />la gita <i>più lunga?</i></h1>
             <nav data-k="0">
               <button>Piani di Artavaggio</button><button>Monte San Primo</button><button>Alpe Fraina</button>
             </nav>
             <output
               aria-live="polite"
-              data-why="16,1 km ai Piani di Artavaggio. Un chilometro in più del Monte San Primo."
+              data-why="Un chilometro in più rispetto al Monte San Primo."
               >Scegli una risposta</output
             >
           </article>
@@ -691,16 +680,16 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
         <section class="paper">
           <article>
             <span class="caption">6 settembre — Piani di Artavaggio</span>
-            <h1>La gita più lunga<br />dell’anno.</h1>
+            <h1>La più lunga<br />del 2026.</h1>
             <img src={photos[5].src} loading="lazy" alt="Il gruppo al bivio sui Piani di Artavaggio" />
             <h2><b data-n="16,1">16,1</b> km in 3 ore e 50</h2>
-            <p>Con Francesca e Matteo,<br />sui sentieri sopra Moggio.</p>
+            <p>Sopra Moggio, con Francesca e Matteo.</p>
           </article>
         </section>
         <section class="paper map">
           <article>
             <span class="caption">19 uscite — 8 province</span>
-            <h1>I nostri <i>sentieri.</i></h1>
+            <h1>Dove siamo<br /><i>stati?</i></h1>
             <figure>
               <svg
                 id="geo"
@@ -780,15 +769,15 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
         <section class="green stats">
           <article>
             <span class="caption">Le nostre tracce</span>
-            <h1>Un passo<br /><i>alla volta.</i></h1>
+            <h1>Quanta strada<br /><i>insieme.</i></h1>
             <svg viewBox="0 0 360 100" aria-hidden="true">
               <path pathLength="1" d="M-5 80 Q50 20 101 53 T206 55 C278 -6 157 6 205 47 Q250 90 325 23" />
             </svg>
             <h2><b data-n="132,84">132,84</b> km</h2>
-            <p>di sentieri e passeggiate</p>
+            <p>a piedi</p>
             <h2><b data-n="5500">5500</b> m</h2>
-            <p>di dislivello positivo</p>
-            <small>Distanza e dislivello disponibili<br />per 17 delle 19 uscite.</small>
+            <p>di salita</p>
+            <small>Totali calcolati su 17 gite su 19.</small>
           </article>
         </section>
         <section class="paper end">
@@ -796,9 +785,8 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
             <span class="caption">Popi’s Adventures 2026</span>
             <h1>Un diario,<br /><i>tre popi.</i></h1>
             <img src={photos[0].src} loading="lazy" alt="Selfie nel bosco con Meg e Gea sul Monte Spedone" />
-            <p>Di tutti i chilometri fatti, i più belli<br />restano quelli insieme.</p>
-            <h2>Si riparte nel 2027?</h2>
-            <output id="result"></output>
+            <p>Una foto sullo Spedone e la solita domanda…</p>
+            <h2>Dove andiamo nel 2027?</h2>
           </article>
         </section>
       </aside>
@@ -855,10 +843,7 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
           s.inert = i !== j;
         });
         bar.style.width = ((i + 1) / slides.length) * 100 + "%";
-        next.textContent =
-          i == slides.length - 1
-            ? "↺  Rivivi il 2026"
-            : (i == 0 ? "Scorri" : String(i + 1).padStart(2, "0") + " / " + slides.length) + "   ↓";
+        next.textContent = i === slides.length - 1 ? "↺  Ricomincia" : "Avanti ↓";
         if (!reduced.matches) {
           let t = performance.now();
           function run() {
@@ -927,8 +912,7 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
           ["Monte Colmegnone", "26/09", 45.8924, 9.1183, "Como"],
           ["Camposecco", "29/12", 45.827472, 9.429278, "Lecco"],
         ],
-        quizzes = [...document.querySelectorAll(".quiz nav")],
-        result = document.querySelector("#result");
+        quizzes = [...document.querySelectorAll(".quiz nav")];
       function answer(nav, k) {
         let key = +nav.dataset.k,
           buttons = [...nav.children],
@@ -939,19 +923,15 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
           b.className = j === key ? "right" : j === k ? "wrong" : "";
           if (j === key) b.textContent = "✓ " + b.textContent;
         });
-        nav.dataset.done = ok ? "1" : "0";
         out.innerHTML =
           "<span>" +
-          (ok ? "Esatto!" : "Soluzione — " + buttons[key].textContent.slice(2) + ".") +
+          (ok ? "Esatto!" : buttons[key].textContent.slice(2) + "!") +
           "</span>" +
           out.dataset.why;
-        if (quizzes.every((n) => n.dataset.done))
-          result.textContent = "Quiz " + quizzes.reduce((s, n) => s + Number(n.dataset.done), 0) + " su 3";
       }
       quizzes.forEach((nav) => [...nav.children].forEach((b, j) => (b.onclick = () => answer(nav, j))));
       function reset() {
         quizzes.forEach((nav) => {
-          delete nav.dataset.done;
           nav.nextElementSibling.textContent = "Scegli una risposta";
           [...nav.children].forEach((b) => {
             b.disabled = false;
@@ -959,7 +939,6 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
             b.textContent = b.textContent.replace(/^✓ /, "");
           });
         });
-        result.textContent = "";
       }
       const geo = document.querySelector("#geo"),
         pin = document.querySelector("#selected"),
