@@ -55,6 +55,33 @@
     ]
   },
   "2026-12-29-camposecco": {
-    "coverAlt": ""
+    "coverAlt": "",
+    "gallery": [
+      {
+        "file": "gallery-01.jpg",
+        "alt": "",
+        "caption": ""
+      },
+      {
+        "file": "gallery-02.jpg",
+        "alt": "",
+        "caption": ""
+      },
+      {
+        "file": "gallery-03.jpg",
+        "alt": "",
+        "caption": ""
+      },
+      {
+        "file": "gallery-04.jpg",
+        "alt": "",
+        "caption": ""
+      },
+      {
+        "file": "gallery-05.jpg",
+        "alt": "",
+        "caption": ""
+      }
+    ]
   }
 }
