@@ -1,0 +1,1024 @@
+---
+import { getImage } from "astro:assets";
+import { withBase } from "../../utils/base.js";
+import photo0 from "../../assets/images/hikes/2026-07-19-monte-spedone/gallery-01.jpg";
+import photo1 from "../../assets/images/hikes/2026-07-19-monte-spedone/gallery-04.jpg";
+import photo2 from "../../assets/images/hikes/2026-06-01-val-di-mello/cover.jpg";
+import photo3 from "../../assets/images/hikes/2026-04-24-punta-manara/cover.jpg";
+import photo4 from "../../assets/images/hikes/2026-05-31-predarossa/cover.jpg";
+import photo5 from "../../assets/images/hikes/2026-09-06-piani-artavaggio/cover.jpg";
+import photo6 from "../../assets/images/hikes/2026-07-19-monte-spedone/gallery-02.jpg";
+import photo7 from "../../assets/images/hikes/2026-04-19-monte-san-primo/cover.jpg";
+import photo8 from "../../assets/images/hikes/2026-05-30-piani-nava/cover.jpg";
+import photo9 from "../../assets/images/hikes/2026-04-12-alpe-fraina/cover.jpg";
+const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,photo6,photo7,photo8,photo9].map(src =>
+  getImage({src, width: 1080, format: "webp", quality: 82})
+));
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Il nostro anno in giro — Popi’s Adventures</title>
+    <style is:global>
+    @font-face { font-family: B; font-weight: 700; font-style: normal; font-display: swap; src: url("../../assets/fonts/alegreya-sans-bold.woff2") format("woff2"); }
+    @font-face { font-family: B; font-weight: 400; font-style: normal; font-display: swap; src: url("../../assets/fonts/alegreya-sans-regular.woff2") format("woff2"); }
+    @font-face { font-family: A; font-weight: 400 900; font-style: italic; font-display: swap; src: url("../../assets/fonts/alegreya-italic-variable.woff2") format("woff2"); }
+    @font-face { font-family: A; font-weight: 400 900; font-style: normal; font-display: swap; src: url("../../assets/fonts/alegreya-variable.woff2") format("woff2"); }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        background: #192c20;
+        display: grid;
+        place-items: center;
+        height: 100dvh;
+      }
+      main {
+        width: min(100vw, 65dvh);
+        height: 100%;
+        position: relative;
+        container-type: size;
+        font:
+          400 5.2cqw B,
+          sans-serif;
+      }
+      aside {
+        height: 100%;
+        overflow: auto;
+        scroll-snap-type: y mandatory;
+        scrollbar-width: none;
+        overscroll-behavior: contain;
+      }
+      section {
+        height: 100%;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        overflow: hidden;
+        position: relative;
+        display: grid;
+        place-items: center;
+        background: #f7f1e3;
+        color: #243c26;
+        text-align: center;
+        --accent: #a74b28;
+      }
+      article {
+        width: 100%;
+        font: 400 5.2cqw/1.14 B;
+      }
+      .caption,
+      small {
+        display: block;
+        font: 700 3.65cqw B;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 3cqh;
+      }
+      h1,
+      h2,
+      strong,
+      em {
+        font: 700 12.6cqw/0.96 A;
+        letter-spacing: -0.025em;
+      }
+      i,
+      b {
+        color: var(--accent);
+      }
+      h2 {
+        font-size: 8cqw;
+      }
+      strong {
+        display: block;
+        font-size: 38cqw;
+        line-height: 1;
+      }
+      p {
+        margin: 2cqh auto 0;
+        width: 92%;
+      }
+      img {
+        object-fit: cover;
+      }
+      article > img:not(.hero img),
+      div img {
+        width: 74cqw;
+        height: 36cqh;
+        border: 0;
+        border-radius: 4cqw;
+        box-shadow: 0 2cqw 6cqw #41241025;
+        display: block;
+        margin: 3.5cqh auto;
+        rotate: 0deg;
+      }
+      .green,
+      .hero {
+        background: #243c26;
+        color: #fffdf7;
+        --accent: #f2bfa0;
+      }
+      .mint {
+        background: #d8e8d7;
+      }
+      .dog article > img {
+        object-position: 50% 34%;
+      }
+      .end article > img {
+        width: 88cqw !important;
+        height: auto !important;
+      }
+      .end h2 {
+        margin-top: 3cqh;
+        font-style: italic;
+        color: var(--accent);
+        font-size: 6.5cqw;
+      }
+      .hero img,
+      .hero:after {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+      }
+      .hero {
+        isolation: isolate;
+      }
+      .hero:after {
+        content: "";
+        z-index: -1;
+        background: linear-gradient(#102515a6, #10251560 40%, transparent 65%, #102515b0);
+      }
+      .hero article {
+        align-self: start;
+        margin-top: 15cqh;
+      }
+      .hero h1 {
+        font-size: 15cqw;
+      }
+      .hero .caption {
+        color: #fffdf7;
+      }
+      .hero em {
+        display: block;
+        font: italic 700 14cqw A;
+        color: #f7f1e3;
+      }
+      .low article {
+        align-self: end;
+        margin: 0 0 13cqh;
+        text-align: left;
+        padding: 0 7cqw;
+      }
+      .low h1 {
+        font-size: 12cqw;
+      }
+      .low p {
+        margin-left: 0;
+        width: 100%;
+      }
+      .low:after {
+        background: linear-gradient(#10251566, transparent 28%, #102515ed 85%);
+      }
+      div {
+        display: flex;
+        align-items: center;
+        margin: 5cqh auto;
+        width: 94%;
+        height: 33cqh;
+      }
+      div img {
+        width: 50%;
+        height: 30cqh;
+        rotate: -3deg;
+        transform: translateY(-2cqh);
+      }
+      div img + img {
+        rotate: 3deg;
+        transform: translate(-3cqw, 2cqh);
+      }
+      svg {
+        width: 100%;
+        height: 14cqh;
+        stroke: var(--accent);
+        fill: none;
+        stroke-width: 3;
+        stroke-linecap: round;
+      }
+      path {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+      }
+      circle {
+        fill: var(--accent);
+      }
+      .stats h2 {
+        font-size: 15cqw;
+      }
+      .stats p {
+        margin: 1cqh auto 4cqh;
+      }
+      .stats small {
+        font-weight: 400;
+        text-transform: none;
+        font-size: 4.2cqw;
+        letter-spacing: 0;
+        margin: 0;
+        color: #d8e8d7;
+      }
+      header,
+      footer {
+        position: absolute;
+        inset: max(2cqh, env(safe-area-inset-top)) 5% auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        pointer-events: none;
+      }
+      header img {
+        width: 11cqw;
+        border-radius: 50%;
+      }
+      button {
+        pointer-events: auto;
+        font: 700 4.3cqw B;
+        border: 0;
+        border-radius: 99px;
+        background: #fffdf7;
+        color: #243c26;
+        cursor: pointer;
+        padding: 0 4cqw;
+        min-height: 11cqw;
+      }
+      #start {
+        position: absolute;
+        bottom: 14cqh;
+        left: 50%;
+        translate: -50%;
+        width: 67%;
+        height: 14cqw;
+        font-size: 5cqw;
+        background: #f7f1e3;
+      }
+      footer {
+        top: auto;
+        bottom: max(2.5cqh, env(safe-area-inset-bottom));
+        justify-content: center;
+      }
+      #next {
+        background: #243c26e8;
+        color: #fffdf7;
+        border: 1px solid #fffdf755;
+      }
+      #bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 4px;
+        background: #d7784e;
+        transition: width 0.35s;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(4cqw);
+        }
+      }
+      @keyframes reveal {
+        from {
+          opacity: 0;
+          scale: 0.9;
+          rotate: 0deg;
+        }
+      }
+      @keyframes draw {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      @keyframes drift {
+        from {
+          scale: 1.065;
+        }
+        to {
+          scale: 1;
+        }
+      }
+      .on :is(h1, .caption, h2, p, small, em) {
+        animation: rise 0.52s both;
+      }
+      .on :is(h2, p, small, em) {
+        animation-delay: 0.19s;
+      }
+      .on article img {
+        animation: reveal 0.62s 0.09s both;
+      }
+      .on div img + img {
+        animation-delay: 0.32s;
+      }
+      .hero.on img {
+        animation: drift 5s both;
+      }
+      .on path {
+        animation: draw 1.2s ease-out both;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+        path {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      .quiz h1,
+      .map h1,
+      .fav h1 {
+        font-size: 10.4cqw;
+      }
+      .quiz nav {
+        display: grid;
+        gap: 1.2cqh;
+        margin: 4cqh auto 2cqh;
+        width: 83%;
+      }
+      .quiz button {
+        color: #243c26;
+        font-size: 5.5cqw;
+        min-height: 6.7cqh;
+        transition:
+          background 0.3s,
+          scale 0.25s;
+      }
+      .quiz button:active {
+        scale: 0.95;
+      }
+      .quiz .right {
+        background: #3f6b4f;
+        color: #fff;
+      }
+      .quiz .wrong {
+        background: #843b22;
+        color: white;
+      }
+      output {
+        display: block;
+        font: 400 4.6cqw/1.1 B;
+        width: 87%;
+        margin: auto;
+      }
+      .quiz output {
+        height: 11cqh;
+      }
+      .quiz output span {
+        display: block;
+        font-weight: 700;
+        margin-bottom: 0.6cqh;
+      }
+      .fav h2,
+      .friends h2 {
+        font-size: 6.8cqw;
+      }
+      .friends h2 {
+        margin-top: 2cqh;
+        font-size: 5.7cqw;
+        color: #843b22;
+        font-style: italic;
+      }
+      .friends p {
+        width: 84%;
+        font-size: 4.7cqw;
+      }
+      .friends article > img {
+        height: 27cqh !important;
+        object-position: 50% 67%;
+      }
+      .friends h1 {
+        font-size: 11cqw;
+      }
+      .map figure {
+        margin: 2cqh auto;
+        position: relative;
+        width: min(88cqw, 39cqh);
+      }
+      #geo {
+        display: block;
+        background: #b9dbe0;
+        border-radius: 4cqw;
+        height: auto;
+        fill: #3f6b4f;
+        stroke: none;
+        font: 700 14px B;
+        cursor: crosshair;
+      }
+      #geo polygon {
+        stroke: #99b190;
+        stroke-width: 1;
+      }
+      #geo circle {
+        vector-effect: non-scaling-stroke;
+        stroke: #fffdf7;
+        stroke-width: 1.3;
+        fill: #a74b28;
+      }
+      #geo #selected {
+        stroke: #243c26;
+        stroke-width: 2.5;
+        fill: #f2bfa060;
+      }
+      #zoom {
+        position: absolute;
+        right: 2cqw;
+        bottom: 2cqw;
+        padding: 0;
+        width: 11cqw;
+        font-size: 7cqw;
+      }
+      .map nav {
+        display: flex;
+        justify-content: center;
+        gap: 1cqw;
+      }
+      .map button,
+      .map select {
+        background: #3f6b4f;
+        color: white;
+      }
+      .map nav button {
+        font-size: 7cqw;
+        width: 11cqw;
+        padding: 0;
+      }
+      .map select {
+        width: 61cqw;
+        border: 0;
+        border-radius: 10cqw;
+        padding: 0 3cqw;
+        font: 700 4.7cqw B;
+        text-align: center;
+      }
+      .map output {
+        margin-top: 1cqh;
+        font-size: 4.25cqw;
+        height: 5.2cqh;
+      }
+      .map small {
+        font-size: 3cqw;
+        letter-spacing: 0;
+        margin: 0;
+        text-transform: none;
+        color: #3f6b4f;
+      }
+      .map .caption {
+        margin-bottom: 1cqh;
+      }
+      #result {
+        font-weight: 700;
+        margin-top: 1cqh;
+      }
+      #result:empty {
+        display: none;
+      }
+      @media (max-aspect-ratio: 1/2) {
+        .fav div img {
+          height: 24cqh;
+        }
+      }
+      header a {
+        pointer-events: auto;
+        display: flex;
+      }
+      #sound {
+        width: max(44px, 11cqw);
+        height: max(44px, 11cqw);
+        display: grid;
+        place-items: center;
+        padding: 0;
+      }
+      #sound svg {
+        width: 24px;
+        height: 24px;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linejoin: round;
+      }
+      #sound path {
+        stroke-dasharray: none;
+        stroke-dashoffset: 0;
+      }
+      #sound.silent .waves,
+      #sound:not(.silent) .mute {
+        display: none;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #f2c94c;
+        outline-offset: 3px;
+        box-shadow: 0 0 0 6px #25251f;
+      }
+      #start {
+        bottom: 10cqh;
+        font-size: 5.7cqw;
+        min-height: 48px;
+      }
+      button:active {
+        scale: 0.97;
+      }
+      #next {
+        min-height: 44px;
+      }
+      header img {
+        min-width: 42px;
+      }
+      .hero:after {
+        background: linear-gradient(#102515bb, #10251578 40%, transparent 65%, #102515b0);
+      }
+      .low:after {
+        background: linear-gradient(#10251566, transparent 28%, #102515ed 81%);
+      }
+      .end h2 {
+        margin-top: 1.6cqh;
+      }
+      .end article > img {
+        width: min(86cqw, 46cqh) !important;
+      }
+      @media (min-aspect-ratio: 3/5) {
+        main {
+          width: min(100vw, 57dvh);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <aside>
+        <section class="hero">
+          <article>
+            <span class="caption">Popi’s Adventures</span
+            ><img src={photos[2].src} fetchpriority="high" alt="In Val di Mello, davanti alle pareti di granito" />
+            <h1>Il nostro<br />anno <i>in giro</i></h1>
+            <em>2026</em><button id="start">Inizia il viaggio</button>
+          </article>
+        </section>
+        <section class="paper">
+          <article>
+            <span class="caption">3 gennaio — 29 dicembre</span>
+            <h1>Quante gite<br />abbiamo fatto?</h1>
+            <svg viewBox="0 0 360 100" aria-hidden="true">
+              <path
+                pathLength="1"
+                d="M-5 80 Q50 20 101 53 T206 55 C278 -6 157 6 205 47 Q250 90 325 23"
+              /></svg
+            ><strong><b data-n="19">19</b></strong>
+            <h2>avventure</h2>
+            <p>16 escursioni e 3 passeggiate.<br />Da Baita Patrizi a Camposecco.</p>
+          </article>
+        </section>
+        <section class="mint quiz">
+          <article>
+            <span class="caption">Quiz 1 di 3</span>
+            <h1>In quale stagione<br />abbiamo fatto più<br /><i>escursioni?</i></h1>
+            <nav data-k="1">
+              <button>Inverno</button><button>Primavera</button><button>Estate</button
+              ><button>Autunno</button>
+            </nav>
+            <output
+              aria-live="polite"
+              data-why="Tra marzo e maggio, 8 escursioni e una passeggiata. Quasi metà delle uscite dell’anno!"
+              >Scegli una risposta</output
+            >
+          </article>
+        </section>
+        <section class="green">
+          <article>
+            <span class="caption">24 aprile — Punta Manara</span
+            ><img src={photos[3].src} loading="lazy" alt="Il promontorio di Punta Manara sul mare" />
+            <h1>Ad aprile,<br />vista <i>mare.</i></h1>
+            <p>
+              Prima Punta Manara, poi il Semaforo<br />di Monterosso. Due giorni in Liguria,<br />sempre con
+              Gea.
+            </p>
+          </article>
+        </section>
+        <section class="paper dog">
+          <article>
+            <span class="caption">La nostra capogita</span>
+            <h1>Gea con noi<br /><b data-n="15">15</b> volte su 19.</h1>
+            <img src={photos[1].src} loading="lazy" alt="Gea con le orecchie dritte nel bosco" />
+            <p>Almeno 97 km insieme.<br />Senza contare le corse avanti e indietro.</p>
+          </article>
+        </section>
+        <section class="mint quiz">
+          <article>
+            <span class="caption">Quiz 2 di 3</span>
+            <h1>Quali gite hanno<br />preso <i>5 su 5</i><br />da Gea?</h1>
+            <nav data-k="2">
+              <button>Terz’Alpe e Val di Mello</button><button>Piani di Nava e Camposecco</button
+              ><button>Alpe Fraina e Preda Rossa</button>
+            </nav>
+            <output aria-live="polite" data-why="Due preferite a pari merito, su 13 uscite con un voto."
+              >Scegli una risposta</output
+            >
+          </article>
+        </section>
+        <section class="paper duo fav">
+          <article>
+            <span class="caption">La scelta di Gea</span>
+            <h1>Due posti<br /><i>da cinque stelle.</i></h1>
+            <div>
+              <img src={photos[9].src} loading="lazy" alt="Selfie con Gea ad Alpe Fraina" /><img
+                src={photos[4].src} loading="lazy"
+                alt="Sul prato a Preda Rossa"
+              />
+            </div>
+            <h2>Alpe Fraina e Preda Rossa</h2>
+            <p>12 aprile e 31 maggio. Due sentieri con acqua lungo il percorso.</p>
+          </article>
+        </section>
+        <section class="mint duo">
+          <article>
+            <span class="caption">30 maggio — 1 giugno</span>
+            <h1>Tre giorni,<br /><i>tre sentieri.</i></h1>
+            <div>
+              <img src={photos[8].src} loading="lazy" alt="Pausa sui prati ai Piani di Nava" /><img
+                src={photos[4].src} loading="lazy"
+                alt="Meg e Gea sul prato a Preda Rossa"
+              />
+            </div>
+            <p>Piani di Nava, Preda Rossa e Val di Mello.<br />19,75 km e 6 ore e mezza in cammino.</p>
+          </article>
+        </section>
+        <section class="hero low">
+          <article>
+            <span class="caption">19 luglio — Monte Spedone</span
+            ><img src={photos[6].src} loading="lazy" alt="Meg e Gea sedute sul prato" />
+            <h1>610 m di salita.<br /><i>Poi, l’ombra.</i></h1>
+            <p>Il dislivello più alto che abbiamo registrato quest’anno. E una pausa sul prato con Gea.</p>
+          </article>
+        </section>
+        <section class="mint friends">
+          <article>
+            <span class="caption">In compagnia</span>
+            <h1>4 gite,<br /><i>6 amici.</i></h1>
+            <img src={photos[7].src} loading="lazy" alt="In salita in gruppo sul Monte San Primo" />
+            <p>
+              Con Debora e Simone sul San Primo e sullo Spedone, dove c’erano anche Alice e Niccolò. Con
+              Francesca e Matteo a Campocatino e ai Piani di Artavaggio.
+            </p>
+            <h2>E Luffy? Presente due volte!</h2>
+          </article>
+        </section>
+        <section class="mint quiz">
+          <article>
+            <span class="caption">Quiz 3 di 3</span>
+            <h1>Dove abbiamo<br />camminato <i>di più</i><br />in un giorno?</h1>
+            <nav data-k="0">
+              <button>Piani di Artavaggio</button><button>Monte San Primo</button><button>Alpe Fraina</button>
+            </nav>
+            <output
+              aria-live="polite"
+              data-why="16,1 km ai Piani di Artavaggio. Un chilometro in più del Monte San Primo."
+              >Scegli una risposta</output
+            >
+          </article>
+        </section>
+        <section class="paper">
+          <article>
+            <span class="caption">6 settembre — Piani di Artavaggio</span>
+            <h1>La gita più lunga<br />dell’anno.</h1>
+            <img src={photos[5].src} loading="lazy" alt="Il gruppo al bivio sui Piani di Artavaggio" />
+            <h2><b data-n="16,1">16,1</b> km in 3 ore e 50</h2>
+            <p>Con Francesca e Matteo,<br />sui sentieri sopra Moggio.</p>
+          </article>
+        </section>
+        <section class="paper map">
+          <article>
+            <span class="caption">19 uscite — 8 province</span>
+            <h1>I nostri <i>sentieri.</i></h1>
+            <figure>
+              <svg
+                id="geo"
+                viewBox="0 0 360 400"
+                aria-label="Mappa delle gite tra Lombardia, Emilia-Romagna, Liguria e Toscana"
+              >
+                <polygon
+                  fill="#e3ead4"
+                  points="-2.99,75.99 -2.99,73.22 -0.35,69.7 9.1,67.19 11.75,62.66 12.13,56.62 13.26,53.35 17.42,52.09 21.95,48.06 24.22,43.28 24.22,37.75 20.82,31.96 18.55,29.95 18.55,27.94 21.58,24.41 28.38,22.4 30.65,20.89 35.94,14.35 40.1,11.83 41.61,9.32 41.61,7.81 40.48,6.55 43.88,2.52 46.52,1.02 52.57,-0.24 55.6,0.26 56.73,2.27 57.49,5.54 57.49,10.07 54.84,25.92 55.22,29.7 56.35,31.96 63.91,35.99 66.94,39.01 73.74,48.82 81.68,52.84 83.57,52.84 86.97,50.83 88.86,53.1 95.29,53.6 97.93,57.12 96.42,60.64 93.4,64.17 91.13,69.45 94.53,70.2 102.09,74.99 105.87,82.53 106.25,84.55 106.63,87.06 105.11,92.85 109.27,91.59 115.7,93.85 119.1,89.58 121.75,84.55 122.12,82.03 120.99,79.51 116.45,78.0 114.94,73.98 113.43,72.47 113.81,71.21 117.21,68.19 115.32,62.91 115.7,61.15 121.75,57.88 122.88,54.61 122.88,49.32 125.15,46.55 132.71,41.27 134.6,36.74 139.13,32.72 144.43,17.62 142.91,10.58 142.91,5.04 141.4,4.03 140.65,2.02 141.4,-1.75 143.29,-5.27 145.18,-7.04 150.1,-7.79 152.36,-7.04 152.36,-5.27 155.77,-2.51 161.06,-7.29 162.19,8.06 161.81,10.32 166.35,13.85 168.24,19.38 171.64,22.65 186.39,23.66 188.28,22.9 189.79,20.64 189.79,16.11 191.3,14.85 196.21,16.61 205.29,12.34 212.09,11.83 216.63,14.1 218.14,22.65 223.81,28.19 224.94,30.96 224.94,34.23 228.34,34.23 235.9,30.7 237.04,27.94 235.9,25.17 231.37,20.89 230.23,18.12 231.37,13.09 234.39,10.32 235.15,7.05 234.39,5.29 224.94,2.52 223.43,0.51 224.94,-2.51 223.43,-5.02 223.81,-12.32 226.27,-14.9 257.83,-14.58 265.39,-12.82 267.28,-13.07 268.25,-14.9 365.4,-14.9 365.4,406.77 249.5,406.77 248.38,393.51 242.71,376.9 239.31,371.62 234.77,368.35 231.75,362.56 219.27,356.02 217.76,358.28 215.49,357.78 208.69,351.24 207.55,351.99 204.15,348.98 202.26,348.98 203.02,350.23 201.51,351.24 202.64,353.25 204.53,354.26 203.02,357.28 204.53,358.03 204.15,359.04 203.02,358.79 201.51,355.52 196.59,353.25 187.14,344.7 180.72,342.94 176.56,338.41 175.8,336.4 167.86,332.12 166.35,328.6 161.44,329.35 159.92,326.83 155.01,324.57 154.25,321.3 142.91,315.01 139.89,312.24 138.0,315.26 137.62,319.54 130.82,316.02 131.2,314.51 129.31,310.98 126.28,309.22 115.7,307.46 107.38,303.69 99.44,303.44 97.18,301.17 90.37,300.67 87.73,301.17 81.68,306.2 79.41,306.2 72.98,310.98 69.96,311.74 67.31,314.51 59.38,319.79 57.11,322.81 57.86,325.58 56.35,328.09 56.35,329.35 53.71,331.11 53.33,336.14 51.82,337.9 40.48,342.94 34.81,349.73 34.81,354.26 33.29,358.28 28.38,364.07 26.49,367.59 28.0,371.62 25.73,372.12 22.71,375.9 19.69,376.9 17.8,380.43 13.64,381.93 6.46,386.97 -5.25,389.83 -5.25,75.99 -2.99,75.99"
+                />
+                <polygon
+                  fill="#c2d4b8"
+                  points="268.25,-14.9 267.28,-13.07 265.39,-12.82 257.83,-14.58 251.82,-14.9 268.25,-14.9"
+                />
+                <polygon
+                  fill="#c2d4b8"
+                  points="226.27,-14.9 223.81,-12.32 223.43,-6.53 223.81,-4.02 224.94,-2.51 223.43,0.51 224.94,2.52 234.39,5.29 235.15,7.05 234.39,10.32 231.37,13.09 230.23,18.12 231.37,20.89 235.9,25.17 237.04,27.94 235.9,30.7 228.34,34.23 224.94,34.23 224.94,30.96 223.81,28.19 218.14,22.65 216.63,14.1 213.98,12.34 209.82,11.58 205.29,12.34 196.21,16.61 191.3,14.85 189.79,16.11 189.79,20.64 188.28,22.9 186.39,23.66 174.29,23.41 169.75,21.14 168.24,19.38 166.35,13.85 161.81,10.32 162.19,8.06 161.06,-7.29 155.77,-2.51 152.36,-5.27 152.36,-7.04 150.1,-7.79 145.18,-7.04 143.29,-5.27 141.4,-1.75 140.65,2.02 141.4,4.03 142.91,5.04 142.91,10.58 144.43,17.62 139.13,32.72 134.6,36.74 132.71,41.27 125.15,46.55 122.88,49.32 122.88,54.61 121.75,57.88 115.7,61.15 115.32,62.91 117.21,68.19 113.81,71.21 113.43,72.47 114.94,73.98 116.45,78.0 120.99,79.51 122.12,82.03 121.75,84.55 119.1,89.58 115.7,93.85 109.27,91.59 105.11,92.85 106.63,87.06 106.25,84.55 105.87,82.53 102.09,74.99 94.53,70.2 91.13,69.45 93.4,64.17 96.42,60.64 97.93,57.12 95.29,53.6 88.86,53.1 86.97,50.83 83.57,52.84 81.68,52.84 73.74,48.82 66.94,39.01 63.91,35.99 56.35,31.96 55.22,29.7 54.84,25.92 57.11,14.35 57.49,5.54 55.6,0.26 52.57,-0.24 46.52,1.02 43.88,2.52 40.48,6.55 41.61,7.81 41.61,9.32 40.1,11.83 35.94,14.35 30.65,20.89 28.38,22.4 21.58,24.41 19.69,26.43 18.17,29.19 20.82,31.96 24.22,37.75 24.22,43.28 21.95,48.06 17.42,52.09 13.26,53.35 12.13,56.62 11.75,62.66 9.1,67.19 -0.35,69.7 -2.99,73.22 -2.99,75.99 -5.25,75.99 -5.25,-14.9 226.27,-14.9"
+                />
+                <rect x="135.45" y="147.51" width="4" height="4" />
+                <text x="142.45" y="152.51">Milano</text>
+                <rect x="254.1" y="245.85" width="4" height="4" />
+                <text x="261.1" y="250.85">Parma</text>
+                <rect x="109.2" y="304.71" width="4" height="4" />
+                <text x="116.2" y="309.71">Genova</text>
+                <rect x="238.35" y="41.72" width="4" height="4" />
+                <text x="245.35" y="46.72">Sondrio</text>
+                <text x="54" y="376" font-style="italic">Mar Ligure</text>
+                <circle id="pin0" cx="133.63" cy="92.77" r="5"><title>Baita Patrizi</title></circle>
+                <circle id="pin1" cx="136.04" cy="88.76" r="5"><title>Terz'Alpe</title></circle>
+                <circle id="pin2" cx="243.42" cy="254.03" r="5"><title>Parco fluviale Taro</title></circle>
+                <circle id="pin3" cx="149.14" cy="88.33" r="5"><title>Cassina Enco</title></circle>
+                <circle id="pin4" cx="263.98" cy="302.29" r="5"><title>Pietra Bismantova</title></circle>
+                <circle id="pin5" cx="160.91" cy="59.3" r="5"><title>Alpe Fraina</title></circle>
+                <circle id="pin6" cx="139.29" cy="85.42" r="5"><title>Monte San Primo</title></circle>
+                <circle id="pin7" cx="158.05" cy="327.14" r="5"><title>Punta Manara</title></circle>
+                <circle id="pin8" cx="179.92" cy="343.15" r="5"><title>Semaforo</title></circle>
+                <circle id="pin9" cx="251.58" cy="347.32" r="5"><title>Campocatino</title></circle>
+                <circle id="pin10" cx="162.52" cy="74.1" r="5"><title>Piani di Nava</title></circle>
+                <circle id="pin11" cx="189.19" cy="31.25" r="5"><title>Preda Rossa</title></circle>
+                <circle id="pin12" cx="182.57" cy="29.58" r="5"><title>Val di Mello</title></circle>
+                <circle id="pin13" cx="225.54" cy="306.78" r="5"><title>Capanne di Badignana</title></circle>
+                <circle id="pin14" cx="163.13" cy="97.6" r="5"><title>Monte Spedone</title></circle>
+                <circle id="pin15" cx="167.68" cy="80.16" r="5"><title>Piani di Artavaggio</title></circle>
+                <circle id="pin16" cx="139.29" cy="85.42" r="5"><title>Braga di Cavallo</title></circle>
+                <circle id="pin17" cx="127.92" cy="83.08" r="5"><title>Monte Colmegnone</title></circle>
+                <circle id="pin18" cx="160.57" cy="92.76" r="5"><title>Camposecco</title></circle>
+                <circle id="selected" r="10" /></svg
+              ><button id="zoom" aria-label="Ingrandisci la mappa">+</button>
+            </figure>
+            <nav>
+              <button id="prev" aria-label="Gita precedente">‹</button
+              ><select aria-label="Scegli una gita" id="trip">
+                <option value="0">Baita Patrizi</option>
+                <option value="1">Terz'Alpe</option>
+                <option value="2">Parco fluviale Taro</option>
+                <option value="3">Cassina Enco</option>
+                <option value="4">Pietra Bismantova</option>
+                <option value="5">Alpe Fraina</option>
+                <option value="6">Monte San Primo</option>
+                <option value="7">Punta Manara</option>
+                <option value="8">Semaforo</option>
+                <option value="9">Campocatino</option>
+                <option value="10">Piani di Nava</option>
+                <option value="11">Preda Rossa</option>
+                <option value="12">Val di Mello</option>
+                <option value="13">Capanne di Badignana</option>
+                <option value="14">Monte Spedone</option>
+                <option value="15">Piani di Artavaggio</option>
+                <option value="16">Braga di Cavallo</option>
+                <option value="17">Monte Colmegnone</option>
+                <option value="18">Camposecco</option></select
+              ><button id="succ" aria-label="Gita successiva">›</button>
+            </nav>
+            <output id="place" aria-live="polite"></output><small>Cartografia — Natural Earth</small>
+          </article>
+        </section>
+        <section class="green stats">
+          <article>
+            <span class="caption">Le nostre tracce</span>
+            <h1>Un passo<br /><i>alla volta.</i></h1>
+            <svg viewBox="0 0 360 100" aria-hidden="true">
+              <path pathLength="1" d="M-5 80 Q50 20 101 53 T206 55 C278 -6 157 6 205 47 Q250 90 325 23" />
+            </svg>
+            <h2><b data-n="132,84">132,84</b> km</h2>
+            <p>di sentieri e passeggiate</p>
+            <h2><b data-n="5500">5500</b> m</h2>
+            <p>di dislivello positivo</p>
+            <small>Distanza e dislivello disponibili<br />per 17 delle 19 uscite.</small>
+          </article>
+        </section>
+        <section class="paper end">
+          <article>
+            <span class="caption">Popi’s Adventures 2026</span>
+            <h1>Un diario,<br /><i>tre popi.</i></h1>
+            <img src={photos[0].src} loading="lazy" alt="Selfie nel bosco con Meg e Gea sul Monte Spedone" />
+            <p>Di tutti i chilometri fatti, i più belli<br />restano quelli insieme.</p>
+            <h2>Si riparte nel 2027?</h2>
+            <output id="result"></output>
+          </article>
+        </section>
+      </aside>
+      <header>
+        <a href={withBase("/")} aria-label="Torna alla home"><img alt="Gea" src={withBase("/favicon.png")} /></a
+        ><button id="sound" aria-label="Disattiva musica">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 4 5 9H2v6h3l6 5Z" />
+            <path class="waves" d="M15 8q4 4 0 8M18 5q7 7 0 14" />
+            <path class="mute" d="m16 9 6 6m0-6-6 6" />
+          </svg>
+        </button>
+      </header>
+      <footer><button id="next" hidden></button></footer>
+      <span id="bar"></span>
+    </main>
+    <audio loop preload="metadata" src={withBase("/audio/recap-2026.mp3")}></audio>
+    <script is:inline>
+      const sound = document.getElementById("sound"),
+        start = document.getElementById("start"),
+        next = document.getElementById("next"),
+        bar = document.getElementById("bar");
+      let muted = false;
+      function reflect() {
+        sound.classList.toggle("silent", muted);
+        sound.setAttribute("aria-label", muted ? "Attiva musica" : "Disattiva musica");
+      }
+      function playMusic() {
+        if (!muted)
+          audio.play().catch(() => {
+            muted = true;
+            reflect();
+          });
+      }
+      const slides = [...document.querySelectorAll("section")],
+        audio = document.querySelector("audio"),
+        box = document.querySelector("aside"),
+        reduced = matchMedia("(prefers-reduced-motion:reduce)");
+      let idx = -1;
+      function count(el, r) {
+        const v = el.dataset.n,
+          d = v.split(",")[1]?.length || 0;
+        el.textContent = (Number(v.replace(",", ".")) * (1 - (1 - Math.min(1, r)) ** 3)).toLocaleString(
+          "it-IT",
+          { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: true },
+        );
+      }
+      function show(i) {
+        if (i == idx) return;
+        idx = i;
+        next.hidden = i === 0;
+        slides.forEach((s, j) => {
+          s.classList.toggle("on", i === j);
+          s.inert = i !== j;
+        });
+        bar.style.width = ((i + 1) / slides.length) * 100 + "%";
+        next.textContent =
+          i == slides.length - 1
+            ? "↺  Rivivi il 2026"
+            : (i == 0 ? "Scorri" : String(i + 1).padStart(2, "0") + " / " + slides.length) + "   ↓";
+        if (!reduced.matches) {
+          let t = performance.now();
+          function run() {
+            if (idx != i) return;
+            let r = (performance.now() - t) / 900;
+            slides[i].querySelectorAll("b").forEach((el) => count(el, r));
+            if (r < 1) requestAnimationFrame(run);
+          }
+          run();
+        }
+      }
+      function go(i) {
+        box.scrollTo({
+          top: box.clientHeight * i,
+          behavior: reduced.matches || i == 0 ? "instant" : "smooth",
+        });
+      }
+      {
+        box.onscroll = () => show(Math.round(box.scrollTop / box.clientHeight));
+        next.onclick = () => {
+          if (idx === slides.length - 1) {
+            audio.pause();
+            audio.currentTime = 0;
+            reset();
+            z = 1;
+            locate(0);
+          }
+          go((idx + 1) % slides.length);
+        };
+        sound.onclick = () => {
+          muted = !muted;
+          reflect();
+          if (muted) audio.pause();
+          else playMusic();
+        };
+        start.onclick = () => {
+          playMusic();
+          go(1);
+        };
+        onkeydown = (e) => {
+          if (e.target.tagName === "SELECT") return;
+          if (["ArrowDown", "ArrowUp"].includes(e.key)) {
+            e.preventDefault();
+            go(Math.max(0, Math.min(slides.length - 1, idx + (e.key == "ArrowDown" ? 1 : -1))));
+          }
+        };
+      }
+      const trips = [
+          ["Baita Patrizi", "03/01", 45.8274, 9.1727, "Como"],
+          ["Terz'Alpe", "08/02", 45.8543, 9.1956, "Como"],
+          ["Parco fluviale Taro", "15/02", 44.7451, 10.2183, "Parma"],
+          ["Cassina Enco", "01/03", 45.8572, 9.3204, "Como"],
+          ["Pietra Bismantova", "22/03", 44.4212, 10.4141, "Reggio Emilia"],
+          ["Alpe Fraina", "12/04", 46.0520189, 9.432505, "Lecco"],
+          ["Monte San Primo", "19/04", 45.876732, 9.226587, "Como"],
+          ["Punta Manara", "24/04", 44.254444, 9.405278, "Genova"],
+          ["Semaforo", "25/04", 44.147, 9.6135, "La Spezia"],
+          ["Campocatino", "09/05", 44.119, 10.296, "Lucca"],
+          ["Piani di Nava", "30/05", 45.9527, 9.4478, "Lecco"],
+          ["Preda Rossa", "31/05", 46.2403, 9.7018, "Sondrio"],
+          ["Val di Mello", "01/06", 46.2515, 9.6388, "Sondrio"],
+          ["Capanne di Badignana", "04/07", 44.3911, 10.048, "Parma"],
+          ["Monte Spedone", "19/07", 45.795, 9.4536, "Lecco"],
+          ["Piani di Artavaggio", "06/09", 45.912, 9.497, "Lecco"],
+          ["Braga di Cavallo", "13/09", 45.876732, 9.226587, "Como"],
+          ["Monte Colmegnone", "26/09", 45.8924, 9.1183, "Como"],
+          ["Camposecco", "29/12", 45.827472, 9.429278, "Lecco"],
+        ],
+        quizzes = [...document.querySelectorAll(".quiz nav")],
+        result = document.querySelector("#result");
+      function answer(nav, k) {
+        let key = +nav.dataset.k,
+          buttons = [...nav.children],
+          ok = k === key,
+          out = nav.nextElementSibling;
+        buttons.forEach((b, j) => {
+          b.disabled = true;
+          b.className = j === key ? "right" : j === k ? "wrong" : "";
+          if (j === key) b.textContent = "✓ " + b.textContent;
+        });
+        nav.dataset.done = ok ? "1" : "0";
+        out.innerHTML =
+          "<span>" +
+          (ok ? "Esatto!" : "Soluzione — " + buttons[key].textContent.slice(2) + ".") +
+          "</span>" +
+          out.dataset.why;
+        if (quizzes.every((n) => n.dataset.done))
+          result.textContent = "Quiz " + quizzes.reduce((s, n) => s + Number(n.dataset.done), 0) + " su 3";
+      }
+      quizzes.forEach((nav) => [...nav.children].forEach((b, j) => (b.onclick = () => answer(nav, j))));
+      function reset() {
+        quizzes.forEach((nav) => {
+          delete nav.dataset.done;
+          nav.nextElementSibling.textContent = "Scegli una risposta";
+          [...nav.children].forEach((b) => {
+            b.disabled = false;
+            b.className = "";
+            b.textContent = b.textContent.replace(/^✓ /, "");
+          });
+        });
+        result.textContent = "";
+      }
+      const geo = document.querySelector("#geo"),
+        pin = document.querySelector("#selected"),
+        trip = document.querySelector("#trip"),
+        zoom = document.querySelector("#zoom"),
+        place = document.querySelector("#place");
+      let z = 1,
+        cur = 0;
+      function locate(j) {
+        cur = (j + 19) % 19;
+        trip.value = cur;
+        const [name, date, lat, lon, prov] = trips[cur],
+          x = (lon - 7.9) * 105,
+          y = (46.45 - lat) * 149,
+          w = 360 / z,
+          h = 400 / z;
+        geo.setAttribute(
+          "viewBox",
+          [Math.max(0, Math.min(360 - w, x - w / 2)), Math.max(0, Math.min(400 - h, y - h / 2)), w, h].join(
+            " ",
+          ),
+        );
+        pin.setAttribute("cx", x);
+        pin.setAttribute("cy", y);
+        pin.setAttribute("r", 11 / z);
+        geo.querySelectorAll("circle:not(#selected)").forEach((c) => c.setAttribute("r", 5 / z));
+        place.innerHTML =
+          date +
+          " — " +
+          prov +
+          " — " +
+          (cur + 1) +
+          "/19<br>" +
+          (cur === 17
+            ? "Posizione indicativa della vetta"
+            : cur === 6 || cur === 16
+              ? "Punto condiviso da due gite"
+              : "Tocca un punto o scegli una gita");
+        zoom.textContent = z === 1 ? "+" : "−";
+        zoom.setAttribute("aria-label", z === 1 ? "Ingrandisci la mappa" : "Mostra tutta la mappa");
+      }
+      geo.onclick = (e) => {
+        let pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(geo.getScreenCTM().inverse()),
+          dist = trips.map((r) => Math.hypot((r[3] - 7.9) * 105 - pt.x, (46.45 - r[2]) * 149 - pt.y)),
+          d = Math.min(...dist);
+        if (d > 30 / z) return;
+        let list = dist.flatMap((v, i) => (v <= d + 0.01 ? [i] : []));
+        locate(list[(list.indexOf(cur) + 1) % list.length]);
+      };
+      zoom.onclick = () => {
+        z = z === 1 ? 4 : 1;
+        locate(cur);
+      };
+      trip.onchange = () => locate(+trip.value);
+      document.querySelector("#prev").onclick = () => locate(cur - 1);
+      document.querySelector("#succ").onclick = () => locate(cur + 1);
+      locate(0);
+
+      show(0);
+    </script>
+  </body>
+</html>

@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import recapPhoto from "../assets/images/hikes/2026-07-19-monte-spedone/gallery-04.jpg";
 import Layout from "../layouts/Layout.astro";
 import AboutUs from "../components/AboutUs.astro";
 import HomeAdventureCard from "../components/HomeAdventureCard.astro";
@@ -27,6 +29,17 @@ const geaArchiveHref = `${withBase("/escursioni")}?soloGea=1`;
   active="home"
 >
   <div class="home-journal">
+    <a class="year-link" href={withBase("/recap/2026")}>
+      <Image src={recapPhoto} alt="" width={300} height={260} format="webp" />
+      <span>
+        <strong>Il nostro 2026</strong>
+        <span>Rivivi le 19 gite con foto, quiz e musica</span>
+      </span>
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 12h16m-7-7 7 7-7 7" />
+      </svg>
+    </a>
+
     <section id="ultima-avventura" class="home-recent" aria-labelledby="recenti-title">
       <header class="home-recent__header">
         <h1 id="recenti-title">L'ultima avventura</h1>
@@ -96,6 +109,38 @@ const geaArchiveHref = `${withBase("/escursioni")}?soloGea=1`;
 </Layout>
 
 <style>
+  .year-link {
+    display: grid;
+    grid-template-columns: clamp(72px, 16vw, 144px) 1fr auto;
+    align-items: center;
+    gap: clamp(12px, 3vw, 32px);
+    margin-top: 20px;
+    padding: 8px clamp(12px, 3vw, 32px) 8px 8px;
+    color: var(--journal-paper);
+    background: var(--journal-leaf);
+    text-decoration: none;
+    border-radius: 20px;
+    font: 500 clamp(1rem, 2vw, 1.25rem)/1.16 var(--font-body);
+  }
+  .year-link img {
+    width: 100%;
+    height: clamp(88px, 14vw, 118px);
+    object-fit: cover;
+    object-position: center 32%;
+    border-radius: 14px;
+  }
+  .year-link strong {
+    display: block;
+    font: 700 clamp(1.45rem, 4vw, 2.4rem)/1.08 var(--font-display);
+    margin-bottom: 4px;
+  }
+  .year-link svg { color: var(--journal-sunshine); }
+  .year-link:focus-visible { outline: 3px solid var(--journal-ink); outline-offset: 4px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .year-link svg { transition: transform 180ms ease-out; }
+    .year-link:hover svg { transform: translateX(4px); }
+  }
+
   .home-journal {
     --journal-cream: #f7f1e3;
     --journal-paper: #fffdf7;
@@ -346,6 +391,7 @@ const geaArchiveHref = `${withBase("/escursioni")}?soloGea=1`;
     }
   }
 </style>
+
 
 
 
