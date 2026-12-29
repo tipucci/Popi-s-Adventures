@@ -405,9 +405,7 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
       .map article { width: min(94vw, 52dvh); }
       .map .caption { margin-bottom: 1cqh; }
       .map figure {
-        position: relative;
         margin: 2.4cqh auto 1cqh;
-        touch-action: manipulation;
       }
       #geo {
         display: block;
@@ -419,64 +417,13 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
         stroke: none;
         font: 700 15px B;
         user-select: none;
-        -webkit-tap-highlight-color: transparent;
+        pointer-events: none;
       }
       #geo polygon { stroke: #99b190; stroke-width: 1; }
-      #geo .stop {
+      #geo circle {
         stroke: #fffdf7;
         stroke-width: 1.5;
         fill: #a74b28;
-        cursor: pointer;
-      }
-      #geo #selected { pointer-events: none; }
-      #geo #selected circle {
-        stroke: #243c26;
-        stroke-width: 3;
-        fill: #f2c94c;
-      }
-      #geo #selected path {
-        stroke: #243c26;
-        stroke-width: 3;
-        fill: none;
-        stroke-dasharray: none;
-        stroke-dashoffset: 0;
-        animation: none;
-      }
-      .map nav {
-        position: absolute;
-        top: 49%;
-        left: 3%;
-        width: 94%;
-        transform: translateY(-50%);
-        display: grid;
-        align-items: center;
-        grid-template-columns: 44px minmax(0, 1fr) 44px;
-        min-height: 60px;
-        padding: 5px 0;
-        border-radius: 16px 13px 15px 11px;
-        background: #243c26;
-        color: #fffdf7;
-      }
-      .map nav button {
-        -webkit-tap-highlight-color: transparent;
-        display: grid;
-        place-items: center;
-        min-height: 44px;
-        padding: 0;
-        color: #f2c94c;
-        background: transparent;
-        font: 700 32px/1 B;
-        touch-action: manipulation;
-      }
-      .map output {
-        width: 100%;
-        font: 400 clamp(14px, calc(4.2 * var(--unit)), 19px)/1.15 B;
-      }
-      .map output strong {
-        display: block;
-        font: 700 clamp(17px, calc(5.5 * var(--unit)), 26px)/1.02 A;
-        margin-bottom: 3px;
-        text-wrap: balance;
       }
       .map small {
         font-size: clamp(11px, calc(3.3 * var(--unit)), 15px);
@@ -703,7 +650,7 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
             <h1>Le nostre <i>gite</i></h1>
             <figure>
               <svg
-                id="geo"
+                id="geo" role="img"
                 viewBox="0 0 360 400"
                 aria-label="Mappa delle gite tra Lombardia, Emilia-Romagna, Liguria e Toscana"
               >
@@ -728,20 +675,28 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
                 <rect x="238.35" y="41.72" width="4" height="4" />
                 <text x="245.35" y="46.72">Sondrio</text>
                 <text x="54" y="376" font-style="italic">Mar Ligure</text>
-                <g id="stops"></g>
-                <g id="selected" aria-hidden="true">
-                  <path id="leader" />
-                  <circle id="marker" r="10" />
+                <g aria-hidden="true">
+                  <circle cx="133.63" cy="92.77" r="5" /> <!-- Baita Patrizi -->
+                  <circle cx="136.04" cy="88.76" r="5" /> <!-- Terz'Alpe -->
+                  <circle cx="243.42" cy="254.03" r="5" /> <!-- Parco fluviale Taro -->
+                  <circle cx="149.14" cy="88.33" r="5" /> <!-- Cassina Enco -->
+                  <circle cx="263.98" cy="302.29" r="5" /> <!-- Pietra Bismantova -->
+                  <circle cx="160.91" cy="59.30" r="5" /> <!-- Alpe Fraina -->
+                  <circle cx="139.29" cy="85.42" r="5" /> <!-- Monte San Primo -->
+                  <circle cx="158.05" cy="327.14" r="5" /> <!-- Punta Manara -->
+                  <circle cx="179.92" cy="343.15" r="5" /> <!-- Semaforo -->
+                  <circle cx="251.58" cy="347.32" r="5" /> <!-- Campocatino -->
+                  <circle cx="162.52" cy="74.10" r="5" /> <!-- Piani di Nava -->
+                  <circle cx="189.19" cy="31.25" r="5" /> <!-- Preda Rossa -->
+                  <circle cx="182.57" cy="29.58" r="5" /> <!-- Val di Mello -->
+                  <circle cx="225.54" cy="306.78" r="5" /> <!-- Capanne di Badignana -->
+                  <circle cx="163.13" cy="97.60" r="5" /> <!-- Monte Spedone -->
+                  <circle cx="167.68" cy="80.16" r="5" /> <!-- Piani di Artavaggio -->
+                  <circle cx="139.29" cy="85.42" r="5" /> <!-- Braga di Cavallo -->
+                  <circle cx="127.92" cy="83.08" r="5" /> <!-- Monte Colmegnone -->
+                  <circle cx="160.57" cy="92.76" r="5" /> <!-- Camposecco -->
                 </g>
               </svg>
-              <nav aria-label="Sfoglia le gite">
-                <button id="prev" aria-label="Gita precedente">‹</button>
-                <output aria-live="polite" aria-atomic="true">
-                  <strong id="trip-name"></strong>
-                  <span id="trip-detail"></span>
-                </output>
-                <button id="succ" aria-label="Gita successiva">›</button>
-              </nav>
             </figure>
             <small>Cartografia — Natural Earth</small>
           </article>
@@ -848,7 +803,6 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
             audio.pause();
             audio.currentTime = 0;
             reset();
-            locate(0);
           }
           go((idx + 1) % slides.length);
         };
@@ -870,28 +824,7 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
           }
         };
       }
-      const trips = [
-          ["Baita Patrizi", "03/01", 45.8274, 9.1727, "Como"],
-          ["Terz'Alpe", "08/02", 45.8543, 9.1956, "Como"],
-          ["Parco fluviale Taro", "15/02", 44.7451, 10.2183, "Parma"],
-          ["Cassina Enco", "01/03", 45.8572, 9.3204, "Como"],
-          ["Pietra Bismantova", "22/03", 44.4212, 10.4141, "Reggio Emilia"],
-          ["Alpe Fraina", "12/04", 46.0520189, 9.432505, "Lecco"],
-          ["Monte San Primo", "19/04", 45.876732, 9.226587, "Como"],
-          ["Punta Manara", "24/04", 44.254444, 9.405278, "Genova"],
-          ["Semaforo", "25/04", 44.147, 9.6135, "La Spezia"],
-          ["Campocatino", "09/05", 44.119, 10.296, "Lucca"],
-          ["Piani di Nava", "30/05", 45.9527, 9.4478, "Lecco"],
-          ["Preda Rossa", "31/05", 46.2403, 9.7018, "Sondrio"],
-          ["Val di Mello", "01/06", 46.2515, 9.6388, "Sondrio"],
-          ["Capanne di Badignana", "04/07", 44.3911, 10.048, "Parma"],
-          ["Monte Spedone", "19/07", 45.795, 9.4536, "Lecco"],
-          ["Piani di Artavaggio", "06/09", 45.912, 9.497, "Lecco"],
-          ["Braga di Cavallo", "13/09", 45.876732, 9.226587, "Como"],
-          ["Monte Colmegnone", "26/09", 45.8924, 9.1183, "Como"],
-          ["Camposecco", "29/12", 45.827472, 9.429278, "Lecco"],
-        ],
-        quizzes = [...document.querySelectorAll(".quiz nav")];
+      const quizzes = [...document.querySelectorAll(".quiz nav")];
       function answer(nav, k) {
         let key = +nav.dataset.k,
           buttons = [...nav.children],
@@ -919,54 +852,6 @@ const photos = await Promise.all([photo0,photo1,photo2,photo3,photo4,photo5,phot
           });
         });
       }
-      const geo = document.getElementById("geo");
-      const label = document.getElementById("trip-name");
-      const detail = document.getElementById("trip-detail");
-      const line = document.getElementById("leader");
-      const marker = document.getElementById("marker");
-      const points = trips.map(([name, date, lat, lon, province]) => {
-        const x = (lon - 7.9) * 105;
-        const y = (46.45 - lat) * 149;
-        const dot = document.createElementNS(geo.namespaceURI, "circle");
-        dot.setAttribute("class", "stop");
-        dot.setAttribute("cx", x);
-        dot.setAttribute("cy", y);
-        dot.setAttribute("r", "5.5");
-        document.getElementById("stops").append(dot);
-        return { name, date, province, x, y };
-      });
-
-      let cur = 0;
-      function locate(index) {
-        cur = (index + points.length) % points.length;
-        const { name, date, province, x, y } = points[cur];
-        // One trip supplies both the callout and the endpoint of its hand-drawn line.
-        label.textContent = name;
-        detail.textContent = date + " · " + province + (name === "Monte Colmegnone" ? " (vetta)" : "");
-        marker.setAttribute("cx", x);
-        marker.setAttribute("cy", y);
-        const bend = y < 196 ? -1 : 1;
-        line.setAttribute("d",
-          `M180 196 C180 ${196 + bend * 56} ${x + 25} ${y - bend * 34} ${x} ${y}`);
-      }
-
-      geo.addEventListener("click", (event) => {
-        const matrix = geo.getScreenCTM();
-        if (!matrix) return;
-        const distances = points.map(({ x, y }) => {
-          const p = new DOMPoint(x, y).matrixTransform(matrix);
-          return Math.hypot(p.x - event.clientX, p.y - event.clientY);
-        });
-        const nearest = Math.min(...distances);
-        if (nearest > 22) return;
-        // A second tap on a shared coordinate picks the other hike.
-        const tied = distances.flatMap((d, i) => d === nearest ? [i] : []);
-        locate(tied[(tied.indexOf(cur) + 1) % tied.length]);
-      });
-      document.getElementById("prev").onclick = () => locate(cur - 1);
-      document.getElementById("succ").onclick = () => locate(cur + 1);
-      locate(0);
-
       show(0);
     </script>
   </body>
